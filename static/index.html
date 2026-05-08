@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI智能客服系统</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="app">
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>⚡ AI 智能客服</h2>
+      <p>多模型 · Prompt管理 · 流式对话</p>
+      <button class="btn-new-chat" id="btn-new-chat">
+        <span>＋</span> 新对话
+      </button>
+    </div>
+
+    <div class="session-list" id="session-list">
+      <!-- 会话列表动态渲染 -->
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="setting-row">
+        <label>模型</label>
+        <select id="model-select">
+          <option>加载中...</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label>模板</label>
+        <select id="prompt-select">
+          <option value="">默认客服</option>
+        </select>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 主聊天区 -->
+  <main class="main">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <div class="status-dot"></div>
+        <h3 id="chat-title">新对话</h3>
+        <span class="model-badge" id="model-badge">--</span>
+      </div>
+    </div>
+
+    <div class="messages" id="messages">
+      <!-- 欢迎页 -->
+      <div class="welcome" id="welcome">
+        <div class="welcome-icon">🤖</div>
+        <h2>欢迎使用 <span class="gradient-text">AI 智能客服</span></h2>
+        <p>支持 DeepSeek、智谱GLM、通义千问等多模型切换，左侧可选择Prompt模板快速切换场景</p>
+        <div class="quick-actions">
+          <button class="quick-action" onclick="document.getElementById('chat-input').value='你好，请介绍一下你自己';app.sendMessage();">👋 自我介绍</button>
+          <button class="quick-action" onclick="document.getElementById('chat-input').value='API接口调用报401错误怎么排查？';app.sendMessage();">🔧 API排查</button>
+          <button class="quick-action" onclick="document.getElementById('chat-input').value='帮我写一个技术支持的Prompt模板';app.sendMessage();">📝 写Prompt</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <div class="input-wrapper">
+        <textarea id="chat-input" rows="1" placeholder="输入消息... (Enter发送，Shift+Enter换行)"></textarea>
+        <button class="btn-send" id="btn-send">发送</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
